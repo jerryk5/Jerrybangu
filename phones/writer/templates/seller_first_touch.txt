@@ -1,0 +1,1 @@
+Hello {seller_name}, I saw your {model} {storage}. Is it still available? I can pay {offer} cash on pickup after checking it. - {my_name}

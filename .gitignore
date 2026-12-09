@@ -1,0 +1,146 @@
+# =============================================================================
+# Business Hub — .gitignore
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Project — sensitive & runtime files
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Agent memory snapshots
+data/
+data/memory/
+
+# Generated outputs
+workspace/
+reports/
+logs/
+
+# SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# VLC cache & temp
+*.vlc
+vlc-cache/
+
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+
+# -----------------------------------------------------------------------------
+# Testing & coverage
+# -----------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+nosetests.xml
+test-results/
+*.test.db
+
+
+# -----------------------------------------------------------------------------
+# IDEs & editors
+# -----------------------------------------------------------------------------
+
+# VS Code
+.vscode/
+!.vscode/extensions.json   # keep shared extension recommendations
+!.vscode/settings.json     # keep shared workspace settings
+
+# JetBrains (PyCharm, etc.)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+Session.vim
+
+# Emacs
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+
+# -----------------------------------------------------------------------------
+# OS
+# -----------------------------------------------------------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+
+# -----------------------------------------------------------------------------
+# Docker & sandbox
+# -----------------------------------------------------------------------------
+.dockerignore
+docker-compose.override.yml
+
+
+# -----------------------------------------------------------------------------
+# Gmail Agent — OAuth credentials (sensitive, never commit)
+credentials/gmail/
+gmail_digests/
+*.orig
+.cache/
+.hypothesis/

@@ -1,0 +1,18 @@
+# SAMPLE PRICES - NOT REAL MARKET DATA. Replace with what you actually see and pay in the market.
+# Rows whose `source` is "sample" make every appraisal say "low confidence". Change source to "market" (or your own word)
+# once a row is yours. Amounts are UGX. Blank = not sold that way.
+# new_buy/new_sell  = brand-new, sealed.   good_buy/good_sell = clean used (ex-UK style).
+# Used-fair and faulty prices are derived from the good-used row by appraiser/data/margin_rules.json.
+model_id,storage_gb,new_buy,new_sell,good_buy,good_sell,source,updated
+iphone-xr,64,,,600000,700000,sample,2026-12-08
+iphone-11,64,1650000,1800000,850000,980000,sample,2026-12-08
+iphone-11,128,1800000,1950000,950000,1100000,sample,2026-12-08
+iphone-12,64,2100000,2300000,1150000,1300000,sample,2026-12-08
+iphone-12,128,2300000,2500000,1300000,1450000,sample,2026-12-08
+iphone-13,128,2900000,3150000,1800000,2000000,sample,2026-12-08
+galaxy-a14,64,520000,580000,330000,390000,sample,2026-12-08
+galaxy-a54,128,1250000,1380000,800000,900000,sample,2026-12-08
+galaxy-s21,128,,,1000000,1150000,sample,2026-12-08
+tecno-spark-10,128,480000,540000,300000,350000,sample,2026-12-08
+infinix-hot-30,128,520000,580000,330000,380000,sample,2026-12-08
+redmi-note-12,128,600000,680000,380000,440000,sample,2026-12-08

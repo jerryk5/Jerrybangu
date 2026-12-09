@@ -1,0 +1,1 @@
+Hello {seller_name}, I saw your {model} {storage}. Is it still available? Please send the IMEI (dial *#06# on the phone) and 2 clear photos, screen on and the back. I can pay {offer} cash on pickup after checking it. - {my_name}

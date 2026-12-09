@@ -1,0 +1,1 @@
+Hello {seller_name}, just checking if the {model} {storage} is still available? My offer of {offer} still stands. - {my_name}

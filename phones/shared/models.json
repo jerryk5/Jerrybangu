@@ -1,0 +1,42 @@
+{
+  "_note": "Canonical models + the ways people write them. Add rows as you meet new phones. Longest alias wins.",
+  "brands": {
+    "apple": ["iphone", "apple"],
+    "samsung": ["samsung", "galaxy"],
+    "tecno": ["tecno"],
+    "infinix": ["infinix"],
+    "itel": ["itel"],
+    "xiaomi": ["xiaomi", "redmi", "poco"],
+    "oppo": ["oppo"],
+    "vivo": ["vivo"],
+    "realme": ["realme"],
+    "huawei": ["huawei"],
+    "nokia": ["nokia"],
+    "google": ["pixel"],
+    "oneplus": ["oneplus"]
+  },
+  "models": [
+    {"id": "iphone-xr", "brand": "apple", "name": "iPhone XR", "aliases": ["iphone xr", "ip xr", "xr"]},
+    {"id": "iphone-11", "brand": "apple", "name": "iPhone 11", "aliases": ["iphone 11", "iphone11", "ip 11", "i11"]},
+    {"id": "iphone-11-pro", "brand": "apple", "name": "iPhone 11 Pro", "aliases": ["iphone 11 pro", "iphone11 pro", "11 pro"]},
+    {"id": "iphone-11-pro-max", "brand": "apple", "name": "iPhone 11 Pro Max", "aliases": ["iphone 11 pro max", "11 pro max", "11promax"]},
+    {"id": "iphone-12", "brand": "apple", "name": "iPhone 12", "aliases": ["iphone 12", "iphone12", "ip 12", "i12"]},
+    {"id": "iphone-12-pro", "brand": "apple", "name": "iPhone 12 Pro", "aliases": ["iphone 12 pro", "iphone12 pro", "12 pro"]},
+    {"id": "iphone-12-pro-max", "brand": "apple", "name": "iPhone 12 Pro Max", "aliases": ["iphone 12 pro max", "12 pro max", "12promax"]},
+    {"id": "iphone-13", "brand": "apple", "name": "iPhone 13", "aliases": ["iphone 13", "iphone13", "ip 13", "i13"]},
+    {"id": "iphone-13-pro", "brand": "apple", "name": "iPhone 13 Pro", "aliases": ["iphone 13 pro", "iphone13 pro", "13 pro"]},
+    {"id": "iphone-13-pro-max", "brand": "apple", "name": "iPhone 13 Pro Max", "aliases": ["iphone 13 pro max", "13 pro max", "13promax"]},
+    {"id": "iphone-14", "brand": "apple", "name": "iPhone 14", "aliases": ["iphone 14", "iphone14", "ip 14", "i14"]},
+    {"id": "galaxy-a14", "brand": "samsung", "name": "Samsung Galaxy A14", "aliases": ["galaxy a14", "samsung a14", "samsung galaxy a14", "a14"]},
+    {"id": "galaxy-a54", "brand": "samsung", "name": "Samsung Galaxy A54", "aliases": ["galaxy a54", "samsung a54", "samsung galaxy a54", "a54"]},
+    {"id": "galaxy-s21", "brand": "samsung", "name": "Samsung Galaxy S21", "aliases": ["galaxy s21", "samsung s21", "samsung galaxy s21", "s21"]},
+    {"id": "galaxy-s21-ultra", "brand": "samsung", "name": "Samsung Galaxy S21 Ultra", "aliases": ["galaxy s21 ultra", "samsung s21 ultra", "s21 ultra"]},
+    {"id": "galaxy-s22", "brand": "samsung", "name": "Samsung Galaxy S22", "aliases": ["galaxy s22", "samsung s22", "s22"]},
+    {"id": "tecno-spark-10", "brand": "tecno", "name": "Tecno Spark 10", "aliases": ["tecno spark 10", "spark 10"]},
+    {"id": "tecno-camon-20", "brand": "tecno", "name": "Tecno Camon 20", "aliases": ["tecno camon 20", "camon 20"]},
+    {"id": "infinix-hot-30", "brand": "infinix", "name": "Infinix Hot 30", "aliases": ["infinix hot 30", "hot 30"]},
+    {"id": "infinix-note-30", "brand": "infinix", "name": "Infinix Note 30", "aliases": ["infinix note 30", "note 30"]},
+    {"id": "redmi-note-12", "brand": "xiaomi", "name": "Redmi Note 12", "aliases": ["redmi note 12", "note 12"]},
+    {"id": "redmi-12", "brand": "xiaomi", "name": "Redmi 12", "aliases": ["redmi 12"]}
+  ]
+}

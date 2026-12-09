@@ -1,0 +1,1 @@
+Good {buyer_name}, {price} it is for the {model} {storage}. We can meet at {area}. You test the phone and check the IMEI yourself, and pay on handover. What time suits you? - {my_name}

@@ -1,0 +1,1 @@
+Great {seller_name}, {offer} it is for the {model} {storage}. Let's meet at {area}. I will check the IMEI and test the phone on the spot and pay on handover. What time suits you? - {my_name}

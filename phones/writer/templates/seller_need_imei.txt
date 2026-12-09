@@ -1,0 +1,1 @@
+Thanks {seller_name}. To go ahead on the {model} {storage} I need the IMEI (dial *#06# on the phone) and 2 clear photos, screen on and the back. - {my_name}

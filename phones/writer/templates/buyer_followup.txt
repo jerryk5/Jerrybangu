@@ -1,0 +1,1 @@
+Hello {buyer_name}, still looking for a {model}? The {storage} I mentioned is available at {price}. - {my_name}

@@ -1,0 +1,13 @@
+{
+  "_note": "Your brokerage settings. Edit freely. Every phones agent reads this file.",
+  "currency": "UGX",
+  "usd_to_ugx": 3700,
+  "usd_to_ugx_note": "Approximate. Update it to today's rate if sellers quote in dollars.",
+  "my_name": "Jerry",
+  "my_numbers": [],
+  "my_numbers_note": "Your own phone numbers, e.g. [\"+256700000000\"]. Messages that quote any other number are held for you.",
+  "pickup_areas": ["Kampala CBD"],
+  "min_margin_pct": 8,
+  "overhead_ugx": 15000,
+  "round_to_ugx": 5000
+}

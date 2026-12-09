@@ -1,0 +1,1 @@
+Thanks {seller_name}. The best I can do for the {model} {storage} is {offer}. If that works I can meet at {area} today or tomorrow. - {my_name}

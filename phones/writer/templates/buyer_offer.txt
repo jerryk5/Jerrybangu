@@ -1,0 +1,1 @@
+Hello {buyer_name}, I have a {model} {storage} ({cond}) for {price}. The IMEI is checked and you can test it before paying. Want me to reserve it? - {my_name}

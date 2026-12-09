@@ -1,0 +1,1 @@
+Thanks {seller_name}, I understand. If the price on the {model} {storage} changes, let me know and I will gladly look again. - {my_name}
