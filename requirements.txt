@@ -68,6 +68,7 @@ google-api-python-client>=2.100.0
 google-auth>=2.23.0
 google-auth-oauthlib>=1.0.0
 google-auth-httplib2>=0.1.1
+keyring>=25.2.1
 
 # GitHub REST access from within GmailAgent (push digests to the repo)
 PyGithub>=2.3.0

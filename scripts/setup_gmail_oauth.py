@@ -6,7 +6,7 @@ One-time setup helper for GmailAgent OAuth 2.0 credentials.
 What it does
 ------------
 1. Checks that credentials.json is present (you download this from Google Cloud).
-2. Runs the OAuth consent flow and produces token.json.
+2. Runs the OAuth consent flow and stores the token in the OS credential vault.
 3. Verifies Gmail + Drive access by listing a few things.
 
 Prerequisites
@@ -21,8 +21,8 @@ Usage
     python scripts/setup_gmail_oauth.py
 
 On first run it opens a browser (or prints a URL) for you to sign in and
-grant the requested scopes.  The resulting token.json is stored alongside
-the credentials file so GmailAgent can refresh it automatically.
+grant the requested scopes. The resulting token is stored in the OS credential
+vault so GmailAgent can refresh it automatically.
 """
 
 from __future__ import annotations
@@ -32,6 +32,11 @@ import logging
 import os
 import sys
 from pathlib import Path
+
+# Make the repository package importable when this script is run directly.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from core.gmail_token_store import save_token
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger("setup_gmail_oauth")
@@ -74,10 +79,6 @@ def _check_file(path: Path, label: str) -> bool:
     return False
 
 
-def _ensure_parent(path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-
 # ------------------------------------------------------------------
 # Flow
 # ------------------------------------------------------------------
@@ -116,7 +117,8 @@ def main() -> int:
         )
         return 1
 
-    logger.info("OAuth client: %s", client_info.get("client_id", "??")[:20] + "…")
+    # Avoid writing credential identifiers to logs; report only validation status.
+    logger.info("OAuth client credentials validated.")
     print()
 
     # 2. Run the OAuth flow
@@ -147,7 +149,6 @@ def main() -> int:
         code = input("Paste the authorization code here: ").strip()
         creds = flow.fetch_token(code=code)
 
-    _ensure_parent(TOKEN_PATH)
     token_data = {
         "token": creds.token,
         "refresh_token": creds.refresh_token,
@@ -156,8 +157,8 @@ def main() -> int:
         "client_secret": creds.client_secret,
         "scopes": list(creds.scopes) if creds.scopes else [],
     }
-    TOKEN_PATH.write_text(json.dumps(token_data, indent=2), encoding="utf-8")
-    logger.info("Token saved to %s", TOKEN_PATH)
+    save_token(TOKEN_PATH, token_data)
+    logger.info("OAuth token saved to the operating system credential vault.")
     print()
 
     # 3. Verify access
@@ -192,7 +193,7 @@ def main() -> int:
     print("-" * 40)
     print()
     print(f"  credentials : {CREDENTIALS_PATH}")
-    print(f"  token       : {TOKEN_PATH}")
+    print("  token       : operating system credential vault")
     print()
     print("  Next steps:")
     print(f"    1. Confirm .env has GMAIL_USER=Jerrykbangu5@gmail.com")

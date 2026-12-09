@@ -22,6 +22,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from core.gmail_token_store import load_token, save_token
+
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -138,8 +140,8 @@ def _build_drive_folder_name() -> str:
 class _GmailOAuth:
     """Wraps google-auth / google-api-python-client OAuth flow.
 
-    On first call it loads credentials.json + token.json.  If the token is
-    expired it refreshes it and writes the updated token back to disk.
+    On first call it loads client credentials plus the OAuth token from the
+    operating system credential vault. Legacy token.json files are migrated.
     Callers get back an `AuthorizedSession` or the raw Credentials object.
     """
 
@@ -169,10 +171,11 @@ class _GmailOAuth:
             )
 
         creds = None
-        if tok_path.exists():
+        token_data = load_token(tok_path)
+        if token_data:
             try:
-                creds = GCreds.from_authorized_user_file(str(tok_path))
-            except GoogleAuthError as exc:
+                creds = GCreds.from_authorized_user_info(token_data)
+            except (GoogleAuthError, ValueError) as exc:
                 logger.warning("Token load failed (%s), re-running auth flow.", exc)
                 creds = None
 
@@ -182,6 +185,7 @@ class _GmailOAuth:
                 try:
                     import google.auth.transport.requests as tr
                     creds.refresh(tr.Request())
+                    save_token(tok_path, json.loads(creds.to_json()))
                     logger.info("Gmail token refreshed.")
                 except Exception as exc:
                     logger.warning("Token refresh failed (%s), re-authorizing.", exc)
@@ -209,16 +213,8 @@ class _GmailOAuth:
                     auth_code = input("Paste the authorization code here: ").strip()
                     creds = flow.fetch_token(code=auth_code)
 
-                tok_path.parent.mkdir(parents=True, exist_ok=True)
-                tok_path.write_text(json.dumps({
-                    "token": creds.token,
-                    "refresh_token": creds.refresh_token,
-                    "token_uri": creds.token_uri,
-                    "client_id": creds.client_id,
-                    "client_secret": creds.client_secret,
-                    "scopes": list(creds.scopes) if creds.scopes else [],
-                }, indent=2))
-                logger.info("Token saved to %s", tok_path)
+                save_token(tok_path, json.loads(creds.to_json()))
+                logger.info("OAuth token saved to the operating system credential vault.")
 
         self._creds = creds
         return self._creds
