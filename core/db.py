@@ -87,6 +87,13 @@ CREATE TABLE IF NOT EXISTS action_items(
   linkedin_draft TEXT DEFAULT '',
   created_at REAL);
 
+CREATE TABLE IF NOT EXISTS github_alerts(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  external_id TEXT UNIQUE,
+  repo TEXT, alert_type TEXT, severity TEXT, title TEXT, url TEXT,
+  state TEXT DEFAULT 'open', detected_at TEXT,
+  base44_synced INTEGER DEFAULT 0, created_at REAL);
+
 CREATE TABLE IF NOT EXISTS ph_prospects(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   role TEXT DEFAULT 'seller', name TEXT DEFAULT '', contact TEXT DEFAULT '',
@@ -333,6 +340,33 @@ class DB:
 
     def update_action_linkedin(self, item_id, draft):
         self._x("UPDATE action_items SET linkedin_draft=? WHERE id=?", (draft, item_id))
+
+    def upsert_github_alert(self, external_id, repo, alert_type, severity, title, url, state, detected_at):
+        """Store a new alert or refresh the state/details of one already seen."""
+        existing = self._q("SELECT id FROM github_alerts WHERE external_id=?", (external_id,))
+        if existing:
+            self._x(
+                "UPDATE github_alerts SET state=?, severity=?, title=?, url=? WHERE external_id=?",
+                (state, severity, title, url, external_id),
+            )
+            return False
+        self._x(
+            "INSERT INTO github_alerts(external_id,repo,alert_type,severity,title,url,state,detected_at,created_at) "
+            "VALUES(?,?,?,?,?,?,?,?,?)",
+            (external_id, repo, alert_type, severity, title, url, state, detected_at, time.time()),
+        )
+        return True
+
+    def mark_github_alert_synced(self, external_id):
+        self._x("UPDATE github_alerts SET base44_synced=1 WHERE external_id=?", (external_id,))
+
+    def github_alerts(self, state=None, limit=200):
+        if state:
+            return self._q(
+                "SELECT * FROM github_alerts WHERE state=? ORDER BY id DESC LIMIT ?",
+                (state, limit),
+            )
+        return self._q("SELECT * FROM github_alerts ORDER BY id DESC LIMIT ?", (limit,))
 
     _PH_COLS = {
             "ph_prospects": {"role", "name", "contact", "location", "source", "trust", "optout", "notes"},

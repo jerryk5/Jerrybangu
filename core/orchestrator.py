@@ -73,6 +73,7 @@ EXTRA_ROUTES_DOC = """\
   deadline-add "Title | 2026-10-01"        | deadlines | deadline-done <id>
   recurring-add "Name | 30 | Message"      | recurring
   finance-add "Description" -50 [category] (amount is signed: - expense, + income)
+  gh-scan | gh-alerts                      GitHub security alerts
 """
 
 
@@ -159,6 +160,8 @@ class Orchestrator:
             (r"^gmail-actions$", lambda g: self.cmd_gmail_actions()),
             (r"^gmail-push$", lambda g: self.cmd_gmail_push()),
             (r"^gmail-draft$", lambda g: self.cmd_gmail_draft()),
+            (r"^gh-scan$", lambda g: self.a["github"].scan()),
+            (r"^gh-alerts$", lambda g: self.a["github"].list_open()),
         ]
 
     async def route(self, text: str):

@@ -119,6 +119,8 @@ Copy `.env.example` to `.env` and fill in what you need.
 | `DB_PATH` | `data/hub.db` | SQLite database path |
 | `TELEGRAM_BOT_TOKEN` | — | Phone-based approval gate |
 | `GITHUB_TOKEN` | — | GitHubAgent access |
+| `GITHUB_DEFAULT_REPO` | `jerryk5/Jerrybangu` | Default repository scanned for security alerts |
+| `GITHUB_REPOS` | default repository | Optional comma-separated repositories to scan |
 | `VLC_ENABLED` | `true` | Enable VLC media control |
 | `SANDBOX` | `auto` | Code execution: `auto`/`docker`/`subprocess`/`none` |
 | `REPORTS_PATH` | `reports` | Property report output directory |
@@ -156,8 +158,11 @@ hub> vlc-stop
 ## OmniCore / MCP link
 
 The hub exposes a REST API (set `HUB_API_PORT` in `.env`) that OmniCore
-can call to delegate tasks. The `GitHubAgent` also connects the hub to
-your `jerryk5/Jerrybangu` repo for alert management.
+can call to delegate tasks. The `GitHubAgent` scans Dependabot, code scanning,
+and secret scanning alerts. Use `gh-scan` to scan now and `gh-alerts` to list
+saved open alerts. Its default target is `jerryk5/Jerrybangu`; add
+`GITHUB_TOKEN` in your local `.env` to enable authenticated scans. Base44
+forwarding is optional.
 
 Uncomment `fastapi` and `uvicorn` in `requirements.txt` to enable the API
 server.
@@ -211,7 +216,7 @@ business-hub/
     automation.py      recurring scheduler + VLC control
     devteam.py         PM / Coder / Tester / Scribe / Deployer
     finance.py         ledger
-    github.py          GitHub alerts + PR management
+    github.py          GitHub security alert scanner
     legal.py           deadline tracker
     marketintel.py     trend digest
     marketing.py       social copy drafts

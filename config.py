@@ -70,6 +70,19 @@ class Config:
         self.phones_heartbeat_min = _i("PHONES_HEARTBEAT_MIN", 0)
         self.phones_transport = os.getenv("PHONES_TRANSPORT", "manual").strip().lower()
 
+        # -- GitHub security alerts --
+        self.github_token = os.getenv("GITHUB_TOKEN", "").strip()
+        self.github_default_repo = os.getenv(
+            "GITHUB_DEFAULT_REPO", "jerryk5/Jerrybangu").strip()
+        configured_repos = os.getenv("GITHUB_REPOS", "").strip()
+        self.github_repos = (
+            [repo.strip() for repo in configured_repos.split(",") if repo.strip()]
+            if configured_repos else ([self.github_default_repo] if self.github_default_repo else [])
+        )
+        # Optional: forward newly found alerts to a Base44 entity.
+        self.base44_app_id = os.getenv("BASE44_APP_ID", "").strip()
+        self.base44_api_key = os.getenv("BASE44_API_KEY", "").strip()
+
         # -- optional live sources (Tier 3 in your setup guide) --
         self.research_feed_url = os.getenv("RESEARCH_FEED_URL", "").strip()
         self.trends_subreddit = os.getenv("TRENDS_SUBREDDIT", "").strip()
