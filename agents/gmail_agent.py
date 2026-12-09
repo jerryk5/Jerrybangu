@@ -606,7 +606,7 @@ class GmailAgent:
         if not token:
             return "[gmail] GITHUB_TOKEN not set — can't push to GitHub."
 
-        repo_str = _env("GITHUB_DEFAULT_REPO", "jerryk5/business")
+        repo_str = _env("GITHUB_DEFAULT_REPO", "jerryk5/Jerrybangu")
         g = Github(token)
         try:
             repo = g.get_repo(repo_str)

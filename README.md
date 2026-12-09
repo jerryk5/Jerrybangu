@@ -10,7 +10,7 @@ human-approval gate.
 ## Quickstart
 
 ```bash
-git clone https://github.com/jerryk5/business.git
+git clone https://github.com/jerryk5/Jerrybangu.git
 cd business-hub
 
 # 1. Virtual environment
@@ -157,7 +157,7 @@ hub> vlc-stop
 
 The hub exposes a REST API (set `HUB_API_PORT` in `.env`) that OmniCore
 can call to delegate tasks. The `GitHubAgent` also connects the hub to
-your `jerryk5/business` repo for alert management.
+your `jerryk5/Jerrybangu` repo for alert management.
 
 Uncomment `fastapi` and `uvicorn` in `requirements.txt` to enable the API
 server.
